@@ -1,5 +1,5 @@
-const CACHE = 'protein-v1';
-const SHELL = ['./index.html', './manifest.json', './sw.js', './icon.svg'];
+const CACHE = 'protein-v3';
+const SHELL = ['./index.html', './style.css', './app.js', './manifest.json', './sw.js', './icon.svg'];
 
 // Install: cache app shell
 self.addEventListener('install', e => {
