@@ -19,7 +19,7 @@ self.addEventListener('activate', e => {
 
 // Fetch: API requests always hit network; everything else served from cache
 self.addEventListener('fetch', e => {
-  if (e.request.url.includes('api-ninjas.com')) return; // network only
+  if (e.request.url.includes('api.nal.usda.gov')) return; // network only
 
   e.respondWith(
     caches.match(e.request).then(cached => cached || fetch(e.request))

@@ -391,14 +391,14 @@
 <div class="overlay hidden" id="overlay">
   <div class="sheet">
     <h2>Settings</h2>
-    <p class="desc">Your API key is stored only in your browser and never sent anywhere except api-ninjas.com.</p>
+    <p class="desc">Your API key is stored only in your browser and never sent anywhere except api.nal.usda.gov.</p>
 
-    <label for="apiKeyInput">API Ninjas Key</label>
+    <label for="apiKeyInput">USDA FoodData Central Key</label>
     <input type="password" id="apiKeyInput" placeholder="Paste your key here" autocomplete="off">
 
     <label for="goalInput">Daily Protein Goal (g)</label>
     <input type="number" id="goalInput" placeholder="100" min="10" max="500">
-    <p class="sheet-hint">Get a free key at api-ninjas.com/api/nutrition</p>
+    <p class="sheet-hint">Get a free key at fdc.nal.usda.gov/api-key-signup/</p>
 
     <div class="sheet-actions">
       <button class="btn-cancel" id="cancelBtn">Cancel</button>
@@ -460,15 +460,18 @@
 
   // ─── API ─────────────────────────────────────────────────────────────────────
   async function lookupProtein(query) {
-    const url = 'https://api.api-ninjas.com/v1/nutrition?query=' + encodeURIComponent(query);
+    const url = 'https://api.nal.usda.gov/fdc/v1/foods/search?api_key='
+      + encodeURIComponent(apiKey)
+      + '&query=' + encodeURIComponent(query)
+      + '&pageSize=1&dataType=Foundation,SR%20Legacy';
     let res;
     try {
-      res = await fetch(url, { headers: { 'X-Api-Key': apiKey } });
+      res = await fetch(url);
     } catch {
       throw new Error('Network error — check your connection.');
     }
 
-    if (res.status === 401 || res.status === 403) {
+    if (res.status === 403) {
       throw new Error('Invalid API key. Tap the settings icon to update it.');
     }
     if (!res.ok) {
@@ -476,13 +479,15 @@
     }
 
     const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error('Food not recognized. Try rephrasing, e.g. "100g chicken breast".');
+    if (!data.foods || data.foods.length === 0) {
+      throw new Error('Food not found. Try a simpler name, e.g. "chicken breast" or "greek yogurt".');
     }
 
-    const protein = data.reduce((sum, item) => sum + (item.protein_g || 0), 0);
-    const name    = data.map(item => item.name).join(', ');
-    return { protein: Math.round(protein * 10) / 10, name };
+    const food = data.foods[0];
+    const nutrient = (food.foodNutrients || []).find(n => n.nutrientId === 1003);
+    const proteinPer100g = nutrient ? nutrient.value : 0;
+    const name = food.description || query;
+    return { protein: Math.round(proteinPer100g * 10) / 10, name: name + ' (per 100g)' };
   }
 
   // ─── Actions ─────────────────────────────────────────────────────────────────
