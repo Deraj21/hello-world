@@ -1,0 +1,17 @@
+{
+  "name": "Protein Tracker",
+  "short_name": "Protein",
+  "description": "Log food and track your daily protein intake",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
