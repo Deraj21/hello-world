@@ -57,6 +57,8 @@
     .icon-btn:hover { background: #e8e8e8; color: #444; }
     .icon-btn svg { width: 20px; height: 20px; }
 
+    .header-actions { display: flex; gap: 2px; }
+
     /* ── Progress ── */
     .progress-card {
       background: white;
@@ -341,6 +343,81 @@
       cursor: pointer;
     }
     .btn-cancel:hover { background: #e4e4e4; }
+
+    /* ── History Sheet ── */
+    .hist-empty {
+      text-align: center;
+      color: #ccc;
+      padding: 32px 0;
+      font-size: 0.9375rem;
+    }
+
+    .hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hist-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 52px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hist-label { line-height: 1.25; }
+
+    .hist-day {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .hist-date {
+      display: block;
+      font-size: 0.75rem;
+      color: #aaa;
+    }
+
+    .hist-bar-track {
+      height: 7px;
+      background: #f0f0f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hist-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #3b82f6;
+    }
+
+    .hist-bar-fill.done { background: #22c55e; }
+
+    .hist-total {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .hist-total .unit { font-size: 0.6875rem; font-weight: 400; color: #aaa; }
+    .hist-total.done { color: #16a34a; }
+
+    .hist-divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 4px 0;
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .sheet-top h2 { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -348,12 +425,21 @@
 <div class="app">
   <header>
     <h1>Protein Tracker</h1>
-    <button class="icon-btn" id="settingsBtn" aria-label="Settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    </button>
+    <div class="header-actions">
+      <button class="icon-btn" id="histBtn" aria-label="History">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <div class="progress-card">
@@ -387,6 +473,23 @@
   <div class="entry-list" id="entryList"></div>
 </div>
 
+<!-- History Sheet -->
+<div class="overlay hidden" id="histOverlay">
+  <div class="sheet">
+    <div class="sheet-top">
+      <h2>Last 7 Days</h2>
+      <button class="icon-btn" id="histCloseBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <p class="desc" style="margin-bottom:20px">Previous days auto-saved at midnight.</p>
+    <div id="histList"></div>
+  </div>
+</div>
+
 <!-- Settings Sheet -->
 <div class="overlay hidden" id="overlay">
   <div class="sheet">
@@ -412,7 +515,9 @@
   const STORAGE_LOG  = 'pt_log_v1';
   const STORAGE_KEY  = 'pt_api_key';
   const STORAGE_GOAL = 'pt_goal';
+  const STORAGE_HIST = 'pt_history_v1';
   const DEFAULT_GOAL = 100;
+  const HIST_MAX     = 7;
 
   // ─── State ───────────────────────────────────────────────────────────────────
   let entries = [];
@@ -443,6 +548,11 @@
       if (!raw) { entries = []; return; }
       const data = JSON.parse(raw);
       if (data.date !== new Date().toDateString()) {
+        // Archive yesterday before clearing
+        if (Array.isArray(data.entries) && data.entries.length > 0) {
+          const oldTotal = Math.round(data.entries.reduce((s, e) => s + e.protein, 0) * 10) / 10;
+          archiveDay(data.date, oldTotal);
+        }
         entries = [];
         localStorage.removeItem(STORAGE_LOG);
       } else {
@@ -456,6 +566,70 @@
       date: new Date().toDateString(),
       entries
     }));
+  }
+
+  // ─── History ─────────────────────────────────────────────────────────────────
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_HIST)) || []; }
+    catch { return []; }
+  }
+
+  function archiveDay(dateStr, total) {
+    const hist = loadHistory().filter(h => h.date !== dateStr);
+    const updated = [{ date: dateStr, total }, ...hist].slice(0, HIST_MAX);
+    localStorage.setItem(STORAGE_HIST, JSON.stringify(updated));
+  }
+
+  function openHistory() {
+    renderHistory();
+    document.getElementById('histOverlay').classList.remove('hidden');
+  }
+
+  function closeHistory() {
+    document.getElementById('histOverlay').classList.add('hidden');
+  }
+
+  function renderHistory() {
+    const hist = loadHistory();
+    const el   = document.getElementById('histList');
+
+    if (hist.length === 0) {
+      el.innerHTML = '<div class="hist-empty">No previous days saved yet.</div>';
+      return;
+    }
+
+    el.innerHTML = '<div class="hist-list">' + hist.map((h, i) => {
+      const pct  = Math.min((h.total / goal) * 100, 100);
+      const done = h.total >= goal;
+      const { dayStr, dateStr } = fmtDate(h.date);
+      return (
+        (i > 0 ? '<hr class="hist-divider">' : '') +
+        '<div class="hist-row">' +
+          '<div class="hist-label">' +
+            '<span class="hist-day">' + esc(dayStr) + '</span>' +
+            (dateStr ? '<span class="hist-date">' + esc(dateStr) + '</span>' : '') +
+          '</div>' +
+          '<div class="hist-bar-track">' +
+            '<div class="hist-bar-fill' + (done ? ' done' : '') + '" style="width:' + pct + '%"></div>' +
+          '</div>' +
+          '<div class="hist-total' + (done ? ' done' : '') + '">' +
+            h.total + '<span class="unit">g</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('') + '</div>';
+  }
+
+  function fmtDate(dateStr) {
+    const d    = new Date(dateStr);
+    const diff = Math.round((new Date().setHours(0,0,0,0) - d.setHours(0,0,0,0)) / 86400000);
+    const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if (diff === 1) return { dayStr: 'Yesterday', dateStr: '' };
+    return {
+      dayStr:  DAYS[d.getDay()],
+      dateStr: MONS[d.getMonth()] + ' ' + d.getDate()
+    };
   }
 
   // ─── API ─────────────────────────────────────────────────────────────────────
@@ -627,6 +801,12 @@
   });
 
   document.getElementById('foodInput').addEventListener('input', clearInputError);
+
+  document.getElementById('histBtn').addEventListener('click', openHistory);
+  document.getElementById('histCloseBtn').addEventListener('click', closeHistory);
+  document.getElementById('histOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('histOverlay')) closeHistory();
+  });
 
   document.getElementById('settingsBtn').addEventListener('click', () => openSettings(false));
   document.getElementById('cancelBtn').addEventListener('click', closeSettings);
